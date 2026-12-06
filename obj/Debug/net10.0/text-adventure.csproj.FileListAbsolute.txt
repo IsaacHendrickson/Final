@@ -1,0 +1,14 @@
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\bin\Debug\net10.0\text-adventure.exe
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\bin\Debug\net10.0\text-adventure.deps.json
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\bin\Debug\net10.0\text-adventure.runtimeconfig.json
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\bin\Debug\net10.0\text-adventure.dll
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\bin\Debug\net10.0\text-adventure.pdb
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\obj\Debug\net10.0\text-adventure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\obj\Debug\net10.0\text-adventure.AssemblyInfoInputs.cache
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\obj\Debug\net10.0\text-adventure.AssemblyInfo.cs
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\obj\Debug\net10.0\text-adventure.csproj.CoreCompileInputs.cache
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\obj\Debug\net10.0\text-adventure.dll
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\obj\Debug\net10.0\refint\text-adventure.dll
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\obj\Debug\net10.0\text-adventure.pdb
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\obj\Debug\net10.0\text-adventure.genruntimeconfig.cache
+C:\Users\Isaac\Documents\Stuff\programs\personal\c#\text-adventure\obj\Debug\net10.0\ref\text-adventure.dll
