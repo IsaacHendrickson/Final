@@ -52,7 +52,7 @@ class Key : Item
 {
     private List<Item> _canUnlock = new List<Item>();
 
-    public Key(string name, string description, List<Item> canUnlock)
+    public Key(string name, string description, List<Item> canUnlock) : base(name, description)
     {
         SetName(name);
         SetDescription(description);
@@ -79,10 +79,8 @@ class Chest : Item
     private string _unlockMessage = "The idiot who coded this forgot give this chest an unlocking description";
     private List<Item> _heldItems = [];
 
-    public Chest(string name, string description, string unlockMessage, List<Item> heldItems)
+    public Chest(string name, string description, string unlockMessage, List<Item> heldItems) : base(name, description)
     {
-        SetName(name);
-        SetDescription(description);
         _unlockMessage = unlockMessage; 
         _heldItems = heldItems;
     }
@@ -94,9 +92,9 @@ class Chest : Item
         //gives the player all the items in the chest
         foreach (Item item in _heldItems)
         {
-            player.GetInventory().items.Add(item);
+            player.GetInventory().GetItems().Add(item);
         }
-        player.GetCurrentRoom().items.Remove(this); //removes the chest from the room
+        player.GetCurrentRoom().GetItems().Remove(this); //removes the chest from the room
     }
     public string GetUnlockMessage()
     {
@@ -109,7 +107,11 @@ class Chest : Item
 }
 class Weapon : Item
 {
-    public int damage = 1;
+    public Weapon(string name, string description) : base(name, description)
+    {
+        
+    }
+    private int damage = 1;
 }
 
 

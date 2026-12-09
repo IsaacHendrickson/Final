@@ -80,7 +80,7 @@ class Player : Mob
 
     public void printInventory()
     {
-        foreach(Item item in GetInventory().items){
+        foreach(Item item in GetInventory().GetItems()){
             Console.WriteLine(item.GetName());
         }
     }
@@ -91,8 +91,8 @@ class Npc : Mob
     private bool _known = false;
 
     private string _npcName = "";
-    public Dictionary<string, List<string>> _prompts = [];
-    public Dictionary<string, List<string>> _responses = [];
+    private Dictionary<string, List<string>> _prompts = [];
+    private Dictionary<string, List<string>> _responses = [];
 
     public Npc(string name, string description, string npcName, Dictionary<string, List<string>> prompts, Dictionary<string, List<string>> responses)
     {

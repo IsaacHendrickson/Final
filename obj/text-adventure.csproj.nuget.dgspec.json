@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Isaac\\Documents\\Stuff\\programs\\personal\\c#\\text-adventure\\text-adventure.csproj": {}
+    "/home/isaac/Documents/VS-Code/Class/CSE100/Final/text-adventure.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Isaac\\Documents\\Stuff\\programs\\personal\\c#\\text-adventure\\text-adventure.csproj": {
+    "/home/isaac/Documents/VS-Code/Class/CSE100/Final/text-adventure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Isaac\\Documents\\Stuff\\programs\\personal\\c#\\text-adventure\\text-adventure.csproj",
+        "projectUniqueName": "/home/isaac/Documents/VS-Code/Class/CSE100/Final/text-adventure.csproj",
         "projectName": "text-adventure",
-        "projectPath": "C:\\Users\\Isaac\\Documents\\Stuff\\programs\\personal\\c#\\text-adventure\\text-adventure.csproj",
-        "packagesPath": "C:\\Users\\Isaac\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Isaac\\Documents\\Stuff\\programs\\personal\\c#\\text-adventure\\obj\\",
+        "projectPath": "/home/isaac/Documents/VS-Code/Class/CSE100/Final/text-adventure.csproj",
+        "packagesPath": "/home/isaac/.nuget/packages/",
+        "outputPath": "/home/isaac/Documents/VS-Code/Class/CSE100/Final/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Isaac\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/isaac/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -61,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/home/isaac/.local/share/dotnetup/dotnet/sdk/10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

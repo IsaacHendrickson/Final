@@ -1,0 +1,16 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C#: text-adventure [text-adventure]",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "/home/isaac/Documents/VS-Code/Class/CSE100/Final/text-adventure.csproj",
+            "launchProfileName": "text-adventure",
+            "launchConfigurationId": "text-adventure"
+        }
+    ]
+}

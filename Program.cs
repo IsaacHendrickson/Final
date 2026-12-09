@@ -4,45 +4,9 @@ using System.ComponentModel;
 using System.ComponentModel.Design;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography.X509Certificates;
-
-
-class Inventory
-{
-    public List<Item> items = [];
-
-    public void add(Item item)
-    {
-        items.Add(item);
-    }
-}
-
-class Room
-{
-    public string name = "The idiot who coded this forgot give a name to this room";
-    public string description = "The idiot who coded this forgot give a descrpition to this room";
-    public Dictionary<string, Room?> paths = new()
-    {
-        {"north", null},
-        {"south", null},
-        {"east", null},
-        {"west", null}
-    };
-    public List<Item> items = new List<Item>();
-    public List<Npc> npcs = [];
-}
-
-
 class Program
 {
-    static Room createRoom(string name, string description)
-    {
-        //Generates new rooms
-        Room room = new();
-        room.name = name;
-        room.description = description;
 
-        return room;
-    }
 
     static void enterRoom(Room? room, Player player)
     {
@@ -54,38 +18,38 @@ class Program
                 player.GetDialogKeys().Clear();
             }
             player.SetCurrentRoom(room); //moves the player
-            Console.WriteLine($"\n\n\n{room.description} ({room.name})"); //describes the room
+            Console.WriteLine($"\n\n\nCurrent area: {room.GetDescription()} ({room.GetName()})"); //describes the room
 
             //prints all the directions the player can go
             Console.Write("\nYou can go");
-            if (room.paths["east"] != null)
+            if (room.GetPaths()["east"] != null)
             {
-                Console.Write($"\nEast ({room.paths["east"].description})");
+                Console.Write($"\nEast ({room.GetPaths()["east"].GetDescription()})");
             }
-            if (room.paths["west"] != null)
+            if (room.GetPaths()["west"] != null)
             {
-                Console.Write($"\nWest ({room.paths["west"].description})");
+                Console.Write($"\nWest ({room.GetPaths()["west"].GetDescription()})");
             }
-            if (room.paths["south"] != null)
+            if (room.GetPaths()["south"] != null)
             {
-                Console.Write($"\nSouth ({room.paths["south"].description})");
+                Console.Write($"\nSouth ({room.GetPaths()["south"].GetDescription()})");
             }
-            if (room.paths["north"] != null)
+            if (room.GetPaths()["north"] != null)
             {
-                Console.Write($"\nNorth ({room.paths["north"].description})");
+                Console.Write($"\nNorth ({room.GetPaths()["north"].GetDescription()})");
             }
             Console.WriteLine(" ");
-            if (room.paths["north"] == null && 
-                room.paths["south"] == null && 
-                room.paths["east"] == null && 
-                room.paths["west"] == null)
+            if (room.GetPaths()["north"] == null && 
+                room.GetPaths()["south"] == null && 
+                room.GetPaths()["east"] == null && 
+                room.GetPaths()["west"] == null)
             {
                 Console.WriteLine(" nowhere");
             }
             
             
             //checks if there are any visible items in the room
-            foreach(Item item in room.items)
+            foreach(Item item in room.GetItems())
             {
                 if (!item.GetHidden())
                 {
@@ -100,9 +64,9 @@ class Program
             }
 
             //prints all visable items in the room
-            foreach(Item item in room.items)
+            foreach(Item item in room.GetItems())
             {
-                if (room.items.Count > 0) //checks if there are any items in the room 
+                if (room.GetItems().Count > 0) //checks if there are any items in the room 
                 {
                     if (!item.GetHidden()) //prints only if the item is not hidden or the player is looking
                     {
@@ -114,9 +78,9 @@ class Program
                     }
                 }
             }
-            foreach(Npc npc in room.npcs)
+            foreach(Npc npc in room.GetNpcs())
             {
-                if(room.npcs.Count > 0)
+                if(room.GetNpcs().Count > 0)
                 {
                     Console.WriteLine("\nThere is");
                     if (npc.GetKnown())
@@ -139,13 +103,13 @@ class Program
     static int grabItem(Item grabItem, Player player)
     {
 
-        foreach (Item item in player.GetCurrentRoom().items)
+        foreach (Item item in player.GetCurrentRoom().GetItems())
         {
             if (item.GetName() == grabItem.GetName())
             {
                 if (item.GetCanPickup())
                 {
-                    player.GetCurrentRoom().items.Remove(grabItem);
+                    player.GetCurrentRoom().GetItems().Remove(grabItem);
                     player.GetInventory().add(grabItem);
                     Console.WriteLine("You grab the " + grabItem.GetName());
                     return 1;
@@ -162,12 +126,12 @@ class Program
     }
     static int dropItem(Item dropItem, Player player)
     {
-        foreach (Item item in player.GetInventory().items)
+        foreach (Item item in player.GetInventory().GetItems())
         {
             if (item.GetName() == dropItem.GetName())
             {
-                player.GetCurrentRoom().items.Add(dropItem);
-                player.GetInventory().items.Remove(dropItem);
+                player.GetCurrentRoom().GetItems().Add(dropItem);
+                player.GetInventory().GetItems().Remove(dropItem);
                 Console.WriteLine("You drop the " + dropItem.GetName());
                 return 1;
             }
@@ -262,23 +226,23 @@ class Program
             {{"1", ["Johnald, John for short"]},{"2", ["Im justa merchant"]}}
         );
         
-        Room nullRoom = createRoom("", "");
+        Room nullRoom = new Room("", "");
 
-        Room village = createRoom("Village", "A small village");
-        Room path = createRoom("Path", "A small path");
-        Room well = createRoom("Well", "An abandoned well");
-        Room hiddenPath = createRoom("Hidden Path", "An abandoned path");
+        Room village = new Room("Village", "A small village");
+        Room path = new Room("Path", "A small path");
+        Room well = new Room("Well", "An abandoned well");
+        Room hiddenPath = new Room("Hidden Path", "An abandoned path");
         
-        village.paths["east"] = path;
-        path.paths["west"] = village;
-        path.paths["south"] = well;
-        well.paths["north"] = path;
+        village.setPath(path, "east");
+        path.setPath(village, "west");
+        path.setPath(well, "south");
+        well.setPath(path, "north");
 
-        well.items.Add(key);
-        village.items.Add(chest2);
-        village.npcs.Add(merchant);
-        path.items.Add(goldChest);
-        path.items.Add(potion);
+        well.AddItem(key);
+        village.AddItem(chest2);
+        //village.AddItem(merchant);
+        path.AddItem(goldChest);
+        path.AddItem(potion);
 
         Player player = new()
         {
@@ -316,25 +280,25 @@ class Program
                 }
                 if (inputList.Contains("east"))
                 {
-                    enterRoom(player.GetCurrentRoom().paths["east"], player);
+                    enterRoom(player.GetCurrentRoom().GetPaths()["east"], player);
                 }
                 else if (inputList.Contains("west"))
                 {
-                    enterRoom(player.GetCurrentRoom().paths["west"], player);
+                    enterRoom(player.GetCurrentRoom().GetPaths()["west"], player);
                 }
                 else if (inputList.Contains("south"))
                 {
-                    enterRoom(player.GetCurrentRoom().paths["south"], player);
+                    enterRoom(player.GetCurrentRoom().GetPaths()["south"], player);
                 }
                 else if (inputList.Contains("north"))
                 {
-                    enterRoom(player.GetCurrentRoom().paths["north"], player);
+                    enterRoom(player.GetCurrentRoom().GetPaths()["north"], player);
                 }
             }
             else if (inputList.Contains("grab"))
             {
                 //loops through all objects of class Item
-                foreach(Item item in player.GetCurrentRoom().items)
+                foreach(Item item in player.GetCurrentRoom().GetItems())
                 {
                     //if the item is in the room
                     if (inputList.Contains(item.GetName().ToLower()))
@@ -352,7 +316,7 @@ class Program
             }
             else if (inputList.Contains("drop"))
             {
-                foreach(Item item in player.GetInventory().items)
+                foreach(Item item in player.GetInventory().GetItems())
                 {
                     if (inputList.Contains(item.GetName().ToLower()))
                     {
@@ -370,13 +334,13 @@ class Program
             //key
             {
                 if (inputList.Contains(key.GetName().ToLower())){ //if the player inputed "key"
-                    if (player.GetInventory().items.Contains(key)) //if the player has a key
+                    if (player.GetInventory().GetItems().Contains(key)) //if the player has a key
                     {
                         //checks for each item the key can unlock
                         foreach(Chest item in key.GetCanUnlock())
                         {
                             if (inputList.Contains(item.GetName().ToLower())  //checks if the player inputed an unlockable item 
-                            && player.GetCurrentRoom().items.Contains(item)) //checks if the item is in the room
+                            && player.GetCurrentRoom().GetItems().Contains(item)) //checks if the item is in the room
                             {
                                 itemFound = true; //stops the failure message
                                 item.unlock(player); //runs the unlock function
@@ -412,7 +376,7 @@ class Program
             else if (inputList.Contains("inventory"))
             {
                 Console.WriteLine("Inventory:");
-                foreach (Item item in player.GetInventory().items)
+                foreach (Item item in player.GetInventory().GetItems())
                 {
                     Console.Write(item.GetName() + ": " + item.GetDescription() + "\n");
                 }
