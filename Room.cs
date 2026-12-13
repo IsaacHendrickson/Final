@@ -42,7 +42,7 @@ class Room
         return _description;
     }
 
-    public void setPath(Room room, string dir)
+    public void SetPath(Room room, string dir)
     {
         _paths[dir] = room;
     }
@@ -57,97 +57,89 @@ class Room
     }
 
 
-    public void enterRoom(Player player)
+    public void EnterRoom(Player player)
     {
-        if (this != null)
+        // if the player moves clear dialog
+        // if (player.GetCurrentRoom() != room)
+        // {
+        //     player.GetDialogKeys().Clear();
+        // }
+        player.SetCurrentRoom(this); //moves the player
+        Console.WriteLine($"\n\n\nCurrent area: {GetDescription()} ({GetName()})"); //describes the room
+
+        //prints all the directions the player can go
+        Console.Write("\nYou can go:");
+        if (GetPaths()["east"] != null)
         {
-            // if the player moves clear dialog
-            // if (player.GetCurrentRoom() != room)
-            // {
-            //     player.GetDialogKeys().Clear();
-            // }
-            player.SetCurrentRoom(this); //moves the player
-            Console.WriteLine($"\n\n\nCurrent area: {GetDescription()} ({GetName()})"); //describes the room
+            Console.Write($"\nEast ({GetPaths()["east"].GetDescription()})");
+        }
+        if (GetPaths()["west"] != null)
+        {
+            Console.Write($"\nWest ({GetPaths()["west"].GetDescription()})");
+        }
+        if (GetPaths()["south"] != null)
+        {
+            Console.Write($"\nSouth ({GetPaths()["south"].GetDescription()})");
+        }
+        if (GetPaths()["north"] != null)
+        {
+            Console.Write($"\nNorth ({GetPaths()["north"].GetDescription()})");
+        }
+        Console.WriteLine(" ");
+        if (GetPaths()["north"] == null && 
+            GetPaths()["south"] == null && 
+            GetPaths()["east"] == null && 
+            GetPaths()["west"] == null)
+        {
+            Console.WriteLine(" nowhere");
+        }
+        
+        
+        //checks if there are any visible items in the room
+        foreach(Item item in GetItems())
+        {
+            if (!item.GetHidden())
+            {
+                Console.WriteLine("\nYou see");
+                break;
+            }
+            else if (player.GetDeepLook())
+            {
+                Console.WriteLine("\nAs you peer closer you see");
+                break;
+            }
+        }
 
-            //prints all the directions the player can go
-            Console.Write("\nYou can go:");
-            if (GetPaths()["east"] != null)
+        //prints all visable items in the room
+        foreach(Item item in GetItems())
+        {
+            if (GetItems().Count > 0) //checks if there are any items in the room 
             {
-                Console.Write($"\nEast ({GetPaths()["east"].GetDescription()})");
-            }
-            if (GetPaths()["west"] != null)
-            {
-                Console.Write($"\nWest ({GetPaths()["west"].GetDescription()})");
-            }
-            if (GetPaths()["south"] != null)
-            {
-                Console.Write($"\nSouth ({GetPaths()["south"].GetDescription()})");
-            }
-            if (GetPaths()["north"] != null)
-            {
-                Console.Write($"\nNorth ({GetPaths()["north"].GetDescription()})");
-            }
-            Console.WriteLine(" ");
-            if (GetPaths()["north"] == null &&
-                GetPaths()["south"] == null &&
-                GetPaths()["east"] == null &&
-                GetPaths()["west"] == null)
-            {
-                Console.WriteLine(" nowhere");
-            }
-
-
-            //checks if there are any visible items in the room
-            foreach (Item item in GetItems())
-            {
-                if (!item.GetHidden())
+                if (!item.GetHidden()) //prints only if the item is not hidden or the player is looking
                 {
-                    Console.WriteLine("\nYou see");
-                    break;
-                }
-                else if (player.GetDeepLook())
+                    Console.WriteLine(item.GetDescription());                        
+                }else if (player.GetDeepLook()) //if the item is hidden and the player is looking deeply
                 {
-                    Console.WriteLine("\nAs you peer closer you see");
-                    break;
-                }
-            }
-
-            //prints all visable items in the room
-            foreach (Item item in GetItems())
-            {
-                if (GetItems().Count > 0) //checks if there are any items in the room 
-                {
-                    if (!item.GetHidden()) //prints only if the item is not hidden or the player is looking
-                    {
-                        Console.WriteLine(item.GetDescription());
-                    }
-                    else if (player.GetDeepLook()) //if the item is hidden and the player is looking deeply
-                    {
-                        Console.WriteLine(item.GetDescription());
-                        item.SetHidden(false);//unhides the item
-                    }
-                }
-            }
-            foreach (Npc npc in GetNpcs())
-            {
-                if (GetNpcs().Count > 0)
-                {
-                    Console.WriteLine("\nThere is");
-                    if (npc.GetKnown())
-                    {
-                        Console.WriteLine(npc.GetName());
-                    }
-                    else
-                    {
-                        Console.WriteLine(npc.GetDescription());
-                    }
+                    Console.WriteLine(item.GetDescription());                        
+                    item.SetHidden(false);//unhides the item
                 }
             }
         }
-        else //if room == null
+        foreach(Npc npc in GetNpcs())
         {
-            Console.WriteLine("There is no path that way");
+            if(GetNpcs().Count > 0)
+            {
+                Console.WriteLine("\nThere is");
+                if (npc.GetKnown())
+                {
+                    Console.WriteLine(npc.GetName());
+                }
+                else
+                {
+                    Console.WriteLine(npc.GetDescription());
+                }
+            }
         }
-        player.SetDeepLook(false); //resets the var for next iteration
+        player.SetDeepLook(false);
     }
 }
