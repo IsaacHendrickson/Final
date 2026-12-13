@@ -5,7 +5,6 @@ class Mob
     private string _name = "The idiot who coded this forgot to give this mob a name";
     private string _description = "The idiot who coded this forgot to give this mob a discription";
     public int health = 10;
-
     private Room? _currentRoom;
     private Inventory _inventory = new();
 
@@ -66,12 +65,10 @@ class Player : Mob
         return _deepLook;
     }
     public List<string> _dialogKeys = ["0"];
-
     
     public void grab(Item item)
     {
         AddToInventory(item);
-        //inventory.add(item);
     }
     public List<string> GetDialogKeys()
     {
@@ -91,16 +88,40 @@ class Npc : Mob
     private bool _known = false;
 
     private string _npcName = "";
-    private Dictionary<string, List<string>> _prompts = [];
-    private Dictionary<string, List<string>> _responses = [];
 
-    public Npc(string name, string description, string npcName, Dictionary<string, List<string>> prompts, Dictionary<string, List<string>> responses)
+    List<List<string>> _dialog;
+
+
+        public Npc(string name, string description, string npcName, List<List<string>> dialog)
     {
         SetName(name);
         SetDescription(description);
         _npcName = npcName;
-        _prompts = prompts;
-        _responses = responses;
+        _dialog = dialog;
+    }
+
+   public void speak(Player player)
+    {
+        int index = 0;
+
+        string dialogKeysCombined = string.Join("", player.GetDialogKeys());
+
+
+
+        Console.WriteLine(string.Join(", ", player.GetDialogKeys()));
+        Console.WriteLine(GetName());
+        while(_dialog.Count() > index)
+        {
+            Console.Write(index+1 + ") ");
+            Console.WriteLine(_dialog[index][0]);
+            index++;
+        }
+        Console.WriteLine(">");
+        index = 0;
+
+        string newKey = Console.ReadLine();
+        int newNum = Int32.Parse(newKey);
+        Console.WriteLine(_dialog[newNum-1][1]);
     }
 
     public bool GetKnown()
@@ -115,18 +136,8 @@ class Npc : Mob
     {
         return _npcName;
     }
-    public void SetName(string name)
+    public void SetNpcName(string name)
     {
         _npcName = name;
     }
-    public Dictionary<string, List<string>> GetPrompts()
-    {
-        return _prompts;
-    }
-    public Dictionary<string, List<string>> GetResponses()
-    {
-        return _responses;
-    }
-
-
 }

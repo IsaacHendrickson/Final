@@ -45,7 +45,10 @@ class Item
     {
         _hidden = set;
     }
-
+    public virtual void Describe()
+    {
+        
+    }
 }
 
 class Key : Item
@@ -58,11 +61,11 @@ class Key : Item
         SetDescription(description);
         _canUnlock = canUnlock;
     }
-    public bool CanUnlock(Item item)
-    {
-        //return true if item is in _canUnlock
-        return true;
-    }
+    // public bool CanUnlock(Item item)
+    // {
+    //     //return true if item is in _canUnlock
+    //     return true;
+    // }
     public List<Item> GetCanUnlock()
     {
         return _canUnlock;
@@ -70,6 +73,9 @@ class Key : Item
     public void SetCanUnlock(List<Item> items)
     {
         _canUnlock = items;
+    }
+    public override void Describe(){
+        Console.WriteLine("Can be used to open chests");
     }
 
 }
@@ -104,14 +110,11 @@ class Chest : Item
     {
         return _heldItems;
     }
-}
-class Weapon : Item
-{
-    public Weapon(string name, string description) : base(name, description)
-    {
-        
+    public override void Describe(){
+        Console.WriteLine("Can opened with a key");
     }
-    private int damage = 1;
+
 }
+
 
 

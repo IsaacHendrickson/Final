@@ -1,13 +1,8 @@
-﻿
-using System;
-using System.ComponentModel;
-using System.ComponentModel.Design;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography.X509Certificates;
+﻿using System.Collections.Specialized;
+using System.Runtime.Intrinsics.X86;
+
 class Program
 {
-
-
     static void enterRoom(Room? room, Player player)
     {
         if (room != null)
@@ -21,7 +16,7 @@ class Program
             Console.WriteLine($"\n\n\nCurrent area: {room.GetDescription()} ({room.GetName()})"); //describes the room
 
             //prints all the directions the player can go
-            Console.Write("\nYou can go");
+            Console.Write("\nYou can go:");
             if (room.GetPaths()["east"] != null)
             {
                 Console.Write($"\nEast ({room.GetPaths()["east"].GetDescription()})");
@@ -139,38 +134,6 @@ class Program
         Console.WriteLine("You don't see a " + dropItem.GetName());
         return 0;
     }
-    static void speak(Player player, Npc npc)
-    {
-        int index = 0;
-        //int newNum = Int32.Parse(newKey);
-        //newNum++;
-        //string newKeyAdded = newNum.ToString();
-        //player.dialogKeys.Add(newKeyAdded);
-
-        string dialogKeysCombined = string.Join("", player.GetDialogKeys());
-
-
-
-        Console.WriteLine(string.Join(", ", player.GetDialogKeys()));
-        Console.WriteLine(npc.GetName());
-        while(npc.GetResponses().Count() > index)
-        {
-            Console.WriteLine(npc.GetPrompts()[dialogKeysCombined][index]);
-            index++;
-        }
-        Console.WriteLine(">");
-        string newKey = Console.ReadLine();
-        int newNum = Int32.Parse(newKey);
-        newNum++;
-        newKey = newNum.ToString();
-        player.GetDialogKeys().Add(newKey);
-        // foreach(Dictionary<string><List<string>> prompt in List<string> npc.prompts)
-        // {
-        // Console.WriteLine(npc.prompts["0"][0]);
-        // }
-    }
-
-
 
     static void Main(){
         string input;
@@ -180,12 +143,12 @@ class Program
 
         Item potion = new(
           "Potion",
-          "A small potion"  
+          "A small Potion"  
         );
 
         Item coin = new(
             "Coin",
-            "A gleaming coin"
+            "A gleaming Coin"
         );
 
         Item sword = new(
@@ -195,7 +158,7 @@ class Program
 
         Chest goldChest = new(
             "Chest",
-            "An old chest",
+            "An old Chest",
             "You unlock the chest and grab the gleaming coin inside",
             [coin]
         );
@@ -220,10 +183,8 @@ class Program
             "shopkeeper",
             "An old Shopkeeper",
             "John",
-            new Dictionary<string, List<string>>
-            {{"0", ["What's your name", "Who are you"]},{"1", ["What's yours player?", "And Who are you"]}},
-            new Dictionary<string, List<string>>
-            {{"1", ["Johnald, John for short"]},{"2", ["Im justa merchant"]}}
+            [["What's your name", "Johnald, John for short"], ["Who are you", "Im justa merchant"]]
+
         );
         
         Room nullRoom = new Room("", "");
@@ -240,7 +201,7 @@ class Program
 
         well.AddItem(key);
         village.AddItem(chest2);
-        //village.AddItem(merchant);
+        village.AddNpc(merchant);
         path.AddItem(goldChest);
         path.AddItem(potion);
 
@@ -369,8 +330,14 @@ class Program
             }
             else if (inputList.Contains("speak"))
             {
-                
-                speak(player, merchant);
+                //for each npc in the room if the player inupted that npc's name speak
+                foreach (Npc npc in player.GetCurrentRoom().GetNpcs())
+                {
+                    if (inputList.Contains(npc.GetName().ToLower()) || inputList.Contains(npc.GetNpcName().ToLower())) 
+                    {
+                        npc.speak(player);
+                    }
+                }
                 
             }
             else if (inputList.Contains("inventory"))
@@ -378,7 +345,8 @@ class Program
                 Console.WriteLine("Inventory:");
                 foreach (Item item in player.GetInventory().GetItems())
                 {
-                    Console.Write(item.GetName() + ": " + item.GetDescription() + "\n");
+                    Console.Write(item.GetName() + ": " + item.GetDescription() + ", ");
+                    item.Describe();
                 }
                 Console.WriteLine("");
             }
@@ -398,11 +366,10 @@ class Program
                 Console.WriteLine("      5: Use, use with an item to use the item");
                 Console.WriteLine("          if the item is meant to be used on an object (like a key)");
                 Console.WriteLine("          then make sure to add that object to the command as well");
-                Console.WriteLine("      6: Exit, use to end the game :'(");
-                
-
-            
+                Console.WriteLine("      6: Speak, Use to speak with an Npc");
+                Console.WriteLine("      7: Exit, use to end the game :'(");            
             }
+
             else if (input == "exit")
             {
                 break;
@@ -417,5 +384,4 @@ class Program
             inputList.Clear(); 
         }
     }
-
 }

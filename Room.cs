@@ -22,6 +22,11 @@ class Room
     {
         _items.Add(item);
     }
+
+    public void AddNpc(Npc npc)
+    {
+        _npcs.Add(npc);
+    }
     public List<Item> GetItems()
     {
         return _items;
