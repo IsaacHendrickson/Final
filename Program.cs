@@ -2,15 +2,17 @@
 using System.Runtime.Intrinsics.X86;
 
 class Program
-{    static void Main(){
+{
+    static void Main()
+    {
         string input;
         string lowerWord;
-        List<string> inputList = new List <string>();
+        List<string> inputList = new List<string>();
         bool itemFound = false;
 
         Item potion = new(
           "Potion",
-          "A small Potion"  
+          "A small Potion"
         );
 
         Item coin = new(
@@ -53,14 +55,14 @@ class Program
             [["What's your name", "Johnald, John for short"], ["Who are you", "Im justa merchant"]]
 
         );
-        
+
         Room nullRoom = new Room("", "");
 
         Room village = new Room("Village", "A small village");
         Room path = new Room("Path", "A small path");
         Room well = new Room("Well", "An abandoned well");
         Room hiddenPath = new Room("Hidden Path", "An abandoned path");
-        
+
         village.setPath(path, "east");
         path.setPath(village, "west");
         path.setPath(well, "south");
@@ -77,14 +79,12 @@ class Program
         };
         player.SetCurrentRoom(village);
 
-        player.AddToInventory(key);
-
         village.enterRoom(player);
 
         //main game loop
         while (1 == 1)
         {
-            
+
             input = Console.ReadLine() ?? "";  //get user input (if it is null set equal to "")
             //if input is empty skip to next input
             if (input == "")
@@ -94,16 +94,17 @@ class Program
             Console.WriteLine(" ");
 
             //finds all words in the input and adds them to commands
-            foreach(string word in input.Split(' '))
+            foreach (string word in input.Split(' '))
             {
                 lowerWord = word.ToLower();
                 inputList.Add(lowerWord);
             }
 
             //checks for inputs
-            if      (inputList.Contains("go"))
-            {   
-                foreach(string item in inputList){
+            if (inputList.Contains("go"))
+            {
+                foreach (string item in inputList)
+                {
                     Console.Write(item + "  ");
                 }
                 if (inputList.Contains("east"))
@@ -126,7 +127,7 @@ class Program
             else if (inputList.Contains("grab"))
             {
                 //loops through all objects of class Item
-                foreach(Item item in player.GetCurrentRoom().GetItems())
+                foreach (Item item in player.GetCurrentRoom().GetItems())
                 {
                     //if the item is in the room
                     if (inputList.Contains(item.GetName().ToLower()))
@@ -144,7 +145,7 @@ class Program
             }
             else if (inputList.Contains("drop"))
             {
-                foreach(Item item in player.GetInventory().GetItems())
+                foreach (Item item in player.GetInventory().GetItems())
                 {
                     if (inputList.Contains(item.GetName().ToLower()))
                     {
@@ -153,19 +154,20 @@ class Program
                         break;
                     }
                 }
-            if (!itemFound)
+                if (!itemFound)
                 {
                     Console.WriteLine("You can't drop that");
                 }
-            }           
+            }
             else if (inputList.Contains("use"))
             //key
             {
-                if (inputList.Contains(key.GetName().ToLower())){ //if the player inputed "key"
+                if (inputList.Contains(key.GetName().ToLower()))
+                { //if the player inputed "key"
                     if (player.GetInventory().GetItems().Contains(key)) //if the player has a key
                     {
                         //checks for each item the key can unlock
-                        foreach(Chest item in key.GetCanUnlock())
+                        foreach (Chest item in key.GetCanUnlock())
                         {
                             if (inputList.Contains(item.GetName().ToLower())  //checks if the player inputed an unlockable item 
                             && player.GetCurrentRoom().GetItems().Contains(item)) //checks if the item is in the room
@@ -200,12 +202,12 @@ class Program
                 //for each npc in the room if the player inupted that npc's name speak
                 foreach (Npc npc in player.GetCurrentRoom().GetNpcs())
                 {
-                    if (inputList.Contains(npc.GetName().ToLower()) || inputList.Contains(npc.GetNpcName().ToLower())) 
+                    if (inputList.Contains(npc.GetName().ToLower()) || inputList.Contains(npc.GetNpcName().ToLower()))
                     {
                         npc.speak(player);
                     }
                 }
-                
+
             }
             else if (inputList.Contains("inventory"))
             {
@@ -233,11 +235,12 @@ class Program
                 Console.WriteLine("      5: Use, use with an item to use the item");
                 Console.WriteLine("          if the item is meant to be used on an object (like a key)");
                 Console.WriteLine("          then make sure to add that object to the command as well");
-                Console.WriteLine("      6: Speak, Use to speak with an Npc");
-                Console.WriteLine("      7: Exit, use to end the game :'(");            
+                Console.WriteLine("      6: Speak, Use to speak with an Npc make sure to specify");
+                Console.WriteLine("          which NPC you would like to talk to");
+                Console.WriteLine("      7: Exit, use to end the game :'(");
             }
 
-            else if (input == "exit")
+            else if (input.ToLower() == "exit")
             {
                 break;
             }
@@ -245,10 +248,10 @@ class Program
             {
                 Console.WriteLine("Sorry you can't do that");
             }
-            
+
             //resets vars and lists for the next iteration
-            itemFound = false; 
-            inputList.Clear(); 
+            itemFound = false;
+            inputList.Clear();
         }
     }
 }

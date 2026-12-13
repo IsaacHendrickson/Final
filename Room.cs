@@ -88,17 +88,17 @@ class Room
                 Console.Write($"\nNorth ({GetPaths()["north"].GetDescription()})");
             }
             Console.WriteLine(" ");
-            if (GetPaths()["north"] == null && 
-                GetPaths()["south"] == null && 
-                GetPaths()["east"] == null && 
+            if (GetPaths()["north"] == null &&
+                GetPaths()["south"] == null &&
+                GetPaths()["east"] == null &&
                 GetPaths()["west"] == null)
             {
                 Console.WriteLine(" nowhere");
             }
-            
-            
+
+
             //checks if there are any visible items in the room
-            foreach(Item item in GetItems())
+            foreach (Item item in GetItems())
             {
                 if (!item.GetHidden())
                 {
@@ -113,23 +113,24 @@ class Room
             }
 
             //prints all visable items in the room
-            foreach(Item item in GetItems())
+            foreach (Item item in GetItems())
             {
                 if (GetItems().Count > 0) //checks if there are any items in the room 
                 {
                     if (!item.GetHidden()) //prints only if the item is not hidden or the player is looking
                     {
-                        Console.WriteLine(item.GetDescription());                        
-                    }else if (player.GetDeepLook()) //if the item is hidden and the player is looking deeply
+                        Console.WriteLine(item.GetDescription());
+                    }
+                    else if (player.GetDeepLook()) //if the item is hidden and the player is looking deeply
                     {
-                        Console.WriteLine(item.GetDescription());                        
+                        Console.WriteLine(item.GetDescription());
                         item.SetHidden(false);//unhides the item
                     }
                 }
             }
-            foreach(Npc npc in GetNpcs())
+            foreach (Npc npc in GetNpcs())
             {
-                if(GetNpcs().Count > 0)
+                if (GetNpcs().Count > 0)
                 {
                     Console.WriteLine("\nThere is");
                     if (npc.GetKnown())

@@ -32,21 +32,21 @@ class Mob
 
     public void SetName(string name)
     {
-        _name = name; 
+        _name = name;
     }
 
     public void SetDescription(string description)
     {
-        _description = description; 
+        _description = description;
     }
     public string GetName()
     {
-        return _name; 
+        return _name;
     }
 
     public string GetDescription()
     {
-        return _description; 
+        return _description;
     }
 }
 
@@ -63,7 +63,7 @@ class Player : Mob
     {
         return _deepLook;
     }
-    
+
     public void grab(Item item)
     {
         AddToInventory(item);
@@ -71,7 +71,8 @@ class Player : Mob
 
     public void printInventory()
     {
-        foreach(Item item in GetInventory().GetItems()){
+        foreach (Item item in GetInventory().GetItems())
+        {
             Console.WriteLine(item.GetName());
         }
     }
@@ -126,7 +127,7 @@ class Npc : Mob
     List<List<string>> _dialog;
 
 
-        public Npc(string name, string description, string npcName, List<List<string>> dialog)
+    public Npc(string name, string description, string npcName, List<List<string>> dialog)
     {
         SetName(name);
         SetDescription(description);
@@ -134,7 +135,7 @@ class Npc : Mob
         _dialog = dialog;
     }
 
-   public void speak(Player player)
+    public void speak(Player player)
     {
         int index = 0;
 
@@ -142,18 +143,18 @@ class Npc : Mob
 
 
         Console.WriteLine(GetName());
-        while(_dialog.Count() > index)
+        while (_dialog.Count() > index)
         {
-            Console.Write(index+1 + ") ");
+            Console.Write(index + 1 + ") ");
             Console.WriteLine(_dialog[index][0]);
             index++;
         }
-        
+
         Console.WriteLine(">");
         index = 0;
         if (int.TryParse(Console.ReadLine(), out int newKey) && newKey > 0 && _dialog.Count() >= newKey)
         {
-            Console.WriteLine(_dialog[newKey-1][1]);
+            Console.WriteLine(_dialog[newKey - 1][1]);
         }
         else
         {

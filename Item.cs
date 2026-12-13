@@ -47,7 +47,7 @@ class Item
     }
     public virtual void Describe()
     {
-        
+
     }
 }
 
@@ -74,7 +74,8 @@ class Key : Item
     {
         _canUnlock = items;
     }
-    public override void Describe(){
+    public override void Describe()
+    {
         Console.WriteLine("Can be used to open chests");
     }
 
@@ -87,7 +88,7 @@ class Chest : Item
 
     public Chest(string name, string description, string unlockMessage, List<Item> heldItems) : base(name, description)
     {
-        _unlockMessage = unlockMessage; 
+        _unlockMessage = unlockMessage;
         _heldItems = heldItems;
     }
 
@@ -110,7 +111,8 @@ class Chest : Item
     {
         return _heldItems;
     }
-    public override void Describe(){
+    public override void Describe()
+    {
         Console.WriteLine("Can opened with a key");
     }
 
