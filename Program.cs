@@ -2,17 +2,15 @@
 using System.Runtime.Intrinsics.X86;
 
 class Program
-{
-    static void Main()
-    {
+{    static void Main(){
         string input;
         string lowerWord;
-        List<string> inputList = new List<string>();
+        List<string> inputList = new List <string>();
         bool itemFound = false;
 
         Item potion = new(
           "Potion",
-          "A small Potion"
+          "A small Potion"  
         );
 
         Item coin = new(
@@ -55,18 +53,18 @@ class Program
             [["What's your name", "Johnald, John for short"], ["Who are you", "Im justa merchant"]]
 
         );
-
+        
         Room nullRoom = new Room("", "");
 
         Room village = new Room("Village", "A small village");
         Room path = new Room("Path", "A small path");
         Room well = new Room("Well", "An abandoned well");
         Room hiddenPath = new Room("Hidden Path", "An abandoned path");
-
-        village.setPath(path, "east");
-        path.setPath(village, "west");
-        path.setPath(well, "south");
-        well.setPath(path, "north");
+        
+        village.SetPath(path, "east");
+        path.SetPath(village, "west");
+        path.SetPath(well, "south");
+        well.SetPath(path, "north");
 
         well.AddItem(key);
         village.AddItem(chest2);
@@ -79,12 +77,12 @@ class Program
         };
         player.SetCurrentRoom(village);
 
-        village.enterRoom(player);
+        village.EnterRoom(player);
 
         //main game loop
         while (1 == 1)
         {
-
+            
             input = Console.ReadLine() ?? "";  //get user input (if it is null set equal to "")
             //if input is empty skip to next input
             if (input == "")
@@ -94,45 +92,57 @@ class Program
             Console.WriteLine(" ");
 
             //finds all words in the input and adds them to commands
-            foreach (string word in input.Split(' '))
+            foreach(string word in input.Split(' '))
             {
                 lowerWord = word.ToLower();
                 inputList.Add(lowerWord);
             }
 
             //checks for inputs
-            if (inputList.Contains("go"))
-            {
-                foreach (string item in inputList)
+            if      (inputList.Contains("go"))
+            {   
+                foreach(string direction in player.GetCurrentRoom().GetPaths().Keys)
                 {
-                    Console.Write(item + "  ");
+                    if (inputList.Contains(direction))
+                    {
+                        if(player.GetCurrentRoom().GetPaths()[direction] is Room next)
+                        {
+                            next.EnterRoom(player);
+                        }
+                        else
+                        {
+                            Console.WriteLine("Sorry, you cant go that way");
+                        }
+                        break;
+                    }
                 }
-                if (inputList.Contains("east"))
-                {
-                    player.GetCurrentRoom().GetPaths()["east"].enterRoom(player);
-                }
-                else if (inputList.Contains("west"))
-                {
-                    player.GetCurrentRoom().GetPaths()["west"].enterRoom(player);
-                }
-                else if (inputList.Contains("south"))
-                {
-                    player.GetCurrentRoom().GetPaths()["south"].enterRoom(player);
-                }
-                else if (inputList.Contains("north"))
-                {
-                    player.GetCurrentRoom().GetPaths()["north"].enterRoom(player);
-                }
+                
+                // if (inputList.Contains("east"))
+                // {
+                //     player.GetCurrentRoom().GetPaths()["east"].EnterRoom(player);
+                // }
+                // else if (inputList.Contains("west"))
+                // {
+                //     player.GetCurrentRoom().GetPaths()["west"].EnterRoom(player);
+                // }
+                // else if (inputList.Contains("south"))
+                // {
+                //     player.GetCurrentRoom().GetPaths()["south"].EnterRoom(player);
+                // }
+                // else if (inputList.Contains("north") && player.GetCurrentRoom().GetPaths()["north"] != null)
+                // {
+                //     player.GetCurrentRoom().GetPaths()["north"].EnterRoom(player);
+                // }
             }
             else if (inputList.Contains("grab"))
             {
                 //loops through all objects of class Item
-                foreach (Item item in player.GetCurrentRoom().GetItems())
+                foreach(Item item in player.GetCurrentRoom().GetItems())
                 {
                     //if the item is in the room
                     if (inputList.Contains(item.GetName().ToLower()))
                     {
-                        player.grabItem(item);
+                        player.GrabItem(item);
                         itemFound = true; //stops failure message
                         break;
                     }
@@ -145,29 +155,28 @@ class Program
             }
             else if (inputList.Contains("drop"))
             {
-                foreach (Item item in player.GetInventory().GetItems())
+                foreach(Item item in player.GetInventory().GetItems())
                 {
                     if (inputList.Contains(item.GetName().ToLower()))
                     {
-                        player.dropItem(item);
+                        player.DropItem(item);
                         itemFound = true; //stops the failure message
                         break;
                     }
                 }
-                if (!itemFound)
+            if (!itemFound)
                 {
                     Console.WriteLine("You can't drop that");
                 }
-            }
+            }           
             else if (inputList.Contains("use"))
             //key
             {
-                if (inputList.Contains(key.GetName().ToLower()))
-                { //if the player inputed "key"
+                if (inputList.Contains(key.GetName().ToLower())){ //if the player inputed "key"
                     if (player.GetInventory().GetItems().Contains(key)) //if the player has a key
                     {
                         //checks for each item the key can unlock
-                        foreach (Chest item in key.GetCanUnlock())
+                        foreach(Chest item in key.GetCanUnlock())
                         {
                             if (inputList.Contains(item.GetName().ToLower())  //checks if the player inputed an unlockable item 
                             && player.GetCurrentRoom().GetItems().Contains(item)) //checks if the item is in the room
@@ -195,19 +204,19 @@ class Program
             else if (inputList.Contains("look"))
             {
                 player.SetDeepLook(true);
-                player.GetCurrentRoom().enterRoom(player);
+                player.GetCurrentRoom().EnterRoom(player);
             }
             else if (inputList.Contains("speak"))
             {
                 //for each npc in the room if the player inupted that npc's name speak
                 foreach (Npc npc in player.GetCurrentRoom().GetNpcs())
                 {
-                    if (inputList.Contains(npc.GetName().ToLower()) || inputList.Contains(npc.GetNpcName().ToLower()))
+                    if (inputList.Contains(npc.GetName().ToLower()) || inputList.Contains(npc.GetNpcName().ToLower())) 
                     {
-                        npc.speak(player);
+                        npc.Speak(player);
                     }
                 }
-
+                
             }
             else if (inputList.Contains("inventory"))
             {
@@ -222,8 +231,8 @@ class Program
             else if (inputList.Contains("help"))
             {
                 Console.WriteLine("Help Menu:");
-                Console.WriteLine("     You may use can words in your commands that you wish");
-                Console.WriteLine("         any words that are not valid will be ignored");
+                Console.WriteLine("     You may use any connecting words in your commands that you wish");
+                Console.WriteLine("         any words that are not valid cammands will be ignored");
                 Console.WriteLine("     Commands are not case sensitive");
 
                 Console.WriteLine("\n   Valid Commands:");
@@ -237,7 +246,7 @@ class Program
                 Console.WriteLine("          then make sure to add that object to the command as well");
                 Console.WriteLine("      6: Speak, Use to speak with an Npc make sure to specify");
                 Console.WriteLine("          which NPC you would like to talk to");
-                Console.WriteLine("      7: Exit, use to end the game :'(");
+                Console.WriteLine("      7: Exit, use to end the game :'(");            
             }
 
             else if (input.ToLower() == "exit")
@@ -248,10 +257,10 @@ class Program
             {
                 Console.WriteLine("Sorry you can't do that");
             }
-
+            
             //resets vars and lists for the next iteration
-            itemFound = false;
-            inputList.Clear();
+            itemFound = false; 
+            inputList.Clear(); 
         }
     }
 }
