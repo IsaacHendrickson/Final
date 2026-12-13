@@ -92,7 +92,7 @@ class Chest : Item
     }
 
     //unlocking function
-    public void unlock(Player player)
+    public void Unlock(Player player)
     {
         Console.WriteLine(_unlockMessage);
         //gives the player all the items in the chest

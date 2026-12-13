@@ -4,7 +4,6 @@ class Mob
 {
     private string _name = "The idiot who coded this forgot to give this mob a name";
     private string _description = "The idiot who coded this forgot to give this mob a discription";
-    public int health = 10;
     private Room? _currentRoom;
     private Inventory _inventory = new();
 
@@ -24,7 +23,7 @@ class Mob
 
     public void AddToInventory(Item item)
     {
-        _inventory.add(item);
+        _inventory.Add(item);
     }
     public Inventory GetInventory()
     {
@@ -64,15 +63,10 @@ class Player : Mob
     {
         return _deepLook;
     }
-    public List<string> _dialogKeys = ["0"];
     
     public void grab(Item item)
     {
         AddToInventory(item);
-    }
-    public List<string> GetDialogKeys()
-    {
-        return _dialogKeys;
     }
 
     public void printInventory()
@@ -80,6 +74,46 @@ class Player : Mob
         foreach(Item item in GetInventory().GetItems()){
             Console.WriteLine(item.GetName());
         }
+    }
+
+    public int grabItem(Item grabItem)
+    {
+
+        foreach (Item item in GetCurrentRoom().GetItems())
+        {
+            if (item.GetName() == grabItem.GetName())
+            {
+                if (item.GetCanPickup())
+                {
+                    GetCurrentRoom().GetItems().Remove(grabItem);
+                    GetInventory().Add(grabItem);
+                    Console.WriteLine("You grab the " + grabItem.GetName());
+                    return 1;
+                }
+                else
+                {
+                    Console.WriteLine("You cannot grab that " + grabItem.GetName());
+                    return 0;
+                }
+            }
+        }
+        Console.WriteLine("You don't see a " + grabItem.GetName());
+        return 0;
+    }
+    public int dropItem(Item dropItem)
+    {
+        foreach (Item item in GetInventory().GetItems())
+        {
+            if (item.GetName() == dropItem.GetName())
+            {
+                GetCurrentRoom().GetItems().Add(dropItem);
+                GetInventory().GetItems().Remove(dropItem);
+                Console.WriteLine("You drop the " + dropItem.GetName());
+                return 1;
+            }
+        }
+        Console.WriteLine("You don't see a " + dropItem.GetName());
+        return 0;
     }
 }
 
@@ -104,11 +138,9 @@ class Npc : Mob
     {
         int index = 0;
 
-        string dialogKeysCombined = string.Join("", player.GetDialogKeys());
 
 
 
-        Console.WriteLine(string.Join(", ", player.GetDialogKeys()));
         Console.WriteLine(GetName());
         while(_dialog.Count() > index)
         {
@@ -116,12 +148,19 @@ class Npc : Mob
             Console.WriteLine(_dialog[index][0]);
             index++;
         }
+        
         Console.WriteLine(">");
         index = 0;
-
-        string newKey = Console.ReadLine();
-        int newNum = Int32.Parse(newKey);
-        Console.WriteLine(_dialog[newNum-1][1]);
+        if (int.TryParse(Console.ReadLine(), out int newKey) && newKey > 0 && _dialog.Count() >= newKey)
+        {
+            Console.WriteLine(_dialog[newKey-1][1]);
+        }
+        else
+        {
+            Console.WriteLine("Sorry, that is not a valid option");
+        }
+        //int newNum = Int32.Parse(newKey);
+        //Console.WriteLine(_dialog[newNum-1][1]);
     }
 
     public bool GetKnown()

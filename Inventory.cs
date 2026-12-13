@@ -6,7 +6,7 @@ class Inventory
     {
         return _items;
     }
-    public void add(Item item)
+    public void Add(Item item)
     {
         _items.Add(item);
     }

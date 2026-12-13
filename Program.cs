@@ -2,140 +2,7 @@
 using System.Runtime.Intrinsics.X86;
 
 class Program
-{
-    static void enterRoom(Room? room, Player player)
-    {
-        if (room != null)
-        {
-            // if the player moves clear dialog
-            if (player.GetCurrentRoom() != room)
-            {
-                player.GetDialogKeys().Clear();
-            }
-            player.SetCurrentRoom(room); //moves the player
-            Console.WriteLine($"\n\n\nCurrent area: {room.GetDescription()} ({room.GetName()})"); //describes the room
-
-            //prints all the directions the player can go
-            Console.Write("\nYou can go:");
-            if (room.GetPaths()["east"] != null)
-            {
-                Console.Write($"\nEast ({room.GetPaths()["east"].GetDescription()})");
-            }
-            if (room.GetPaths()["west"] != null)
-            {
-                Console.Write($"\nWest ({room.GetPaths()["west"].GetDescription()})");
-            }
-            if (room.GetPaths()["south"] != null)
-            {
-                Console.Write($"\nSouth ({room.GetPaths()["south"].GetDescription()})");
-            }
-            if (room.GetPaths()["north"] != null)
-            {
-                Console.Write($"\nNorth ({room.GetPaths()["north"].GetDescription()})");
-            }
-            Console.WriteLine(" ");
-            if (room.GetPaths()["north"] == null && 
-                room.GetPaths()["south"] == null && 
-                room.GetPaths()["east"] == null && 
-                room.GetPaths()["west"] == null)
-            {
-                Console.WriteLine(" nowhere");
-            }
-            
-            
-            //checks if there are any visible items in the room
-            foreach(Item item in room.GetItems())
-            {
-                if (!item.GetHidden())
-                {
-                    Console.WriteLine("\nYou see");
-                    break;
-                }
-                else if (player.GetDeepLook())
-                {
-                    Console.WriteLine("\nAs you peer closer you see");
-                    break;
-                }
-            }
-
-            //prints all visable items in the room
-            foreach(Item item in room.GetItems())
-            {
-                if (room.GetItems().Count > 0) //checks if there are any items in the room 
-                {
-                    if (!item.GetHidden()) //prints only if the item is not hidden or the player is looking
-                    {
-                        Console.WriteLine(item.GetDescription());                        
-                    }else if (player.GetDeepLook()) //if the item is hidden and the player is looking deeply
-                    {
-                        Console.WriteLine(item.GetDescription());                        
-                        item.SetHidden(false);//unhides the item
-                    }
-                }
-            }
-            foreach(Npc npc in room.GetNpcs())
-            {
-                if(room.GetNpcs().Count > 0)
-                {
-                    Console.WriteLine("\nThere is");
-                    if (npc.GetKnown())
-                    {
-                        Console.WriteLine(npc.GetName());
-                    }
-                    else
-                    {
-                        Console.WriteLine(npc.GetDescription());
-                    }
-                }
-            }
-        }
-        else //if room == null
-        {
-            Console.WriteLine("There is no path that way");
-        }
-        player.SetDeepLook(false); //resets the var for next iteration
-    }
-    static int grabItem(Item grabItem, Player player)
-    {
-
-        foreach (Item item in player.GetCurrentRoom().GetItems())
-        {
-            if (item.GetName() == grabItem.GetName())
-            {
-                if (item.GetCanPickup())
-                {
-                    player.GetCurrentRoom().GetItems().Remove(grabItem);
-                    player.GetInventory().add(grabItem);
-                    Console.WriteLine("You grab the " + grabItem.GetName());
-                    return 1;
-                }
-                else
-                {
-                    Console.WriteLine("You cannot grab that " + grabItem.GetName());
-                    return 0;
-                }
-            }
-        }
-        Console.WriteLine("You don't see a " + grabItem.GetName());
-        return 0;
-    }
-    static int dropItem(Item dropItem, Player player)
-    {
-        foreach (Item item in player.GetInventory().GetItems())
-        {
-            if (item.GetName() == dropItem.GetName())
-            {
-                player.GetCurrentRoom().GetItems().Add(dropItem);
-                player.GetInventory().GetItems().Remove(dropItem);
-                Console.WriteLine("You drop the " + dropItem.GetName());
-                return 1;
-            }
-        }
-        Console.WriteLine("You don't see a " + dropItem.GetName());
-        return 0;
-    }
-
-    static void Main(){
+{    static void Main(){
         string input;
         string lowerWord;
         List<string> inputList = new List <string>();
@@ -212,7 +79,7 @@ class Program
 
         player.AddToInventory(key);
 
-        enterRoom(village, player);
+        village.enterRoom(player);
 
         //main game loop
         while (1 == 1)
@@ -241,19 +108,19 @@ class Program
                 }
                 if (inputList.Contains("east"))
                 {
-                    enterRoom(player.GetCurrentRoom().GetPaths()["east"], player);
+                    player.GetCurrentRoom().GetPaths()["east"].enterRoom(player);
                 }
                 else if (inputList.Contains("west"))
                 {
-                    enterRoom(player.GetCurrentRoom().GetPaths()["west"], player);
+                    player.GetCurrentRoom().GetPaths()["west"].enterRoom(player);
                 }
                 else if (inputList.Contains("south"))
                 {
-                    enterRoom(player.GetCurrentRoom().GetPaths()["south"], player);
+                    player.GetCurrentRoom().GetPaths()["south"].enterRoom(player);
                 }
                 else if (inputList.Contains("north"))
                 {
-                    enterRoom(player.GetCurrentRoom().GetPaths()["north"], player);
+                    player.GetCurrentRoom().GetPaths()["north"].enterRoom(player);
                 }
             }
             else if (inputList.Contains("grab"))
@@ -264,7 +131,7 @@ class Program
                     //if the item is in the room
                     if (inputList.Contains(item.GetName().ToLower()))
                     {
-                        grabItem(item, player);
+                        player.grabItem(item);
                         itemFound = true; //stops failure message
                         break;
                     }
@@ -281,7 +148,7 @@ class Program
                 {
                     if (inputList.Contains(item.GetName().ToLower()))
                     {
-                        dropItem(item, player);
+                        player.dropItem(item);
                         itemFound = true; //stops the failure message
                         break;
                     }
@@ -304,7 +171,7 @@ class Program
                             && player.GetCurrentRoom().GetItems().Contains(item)) //checks if the item is in the room
                             {
                                 itemFound = true; //stops the failure message
-                                item.unlock(player); //runs the unlock function
+                                item.Unlock(player); //runs the unlock function
                             }
                         }
                         //runs if the item is not found
@@ -326,7 +193,7 @@ class Program
             else if (inputList.Contains("look"))
             {
                 player.SetDeepLook(true);
-                enterRoom(player.GetCurrentRoom(), player);
+                player.GetCurrentRoom().enterRoom(player);
             }
             else if (inputList.Contains("speak"))
             {
