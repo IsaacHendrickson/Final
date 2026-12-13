@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("text-adventure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+756bc78cb0f58a0c5774f2dc9121d2725a218e93")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1bf8443a63265d5a19b716116814fa652d975a46")]
 [assembly: System.Reflection.AssemblyProductAttribute("text-adventure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("text-adventure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
